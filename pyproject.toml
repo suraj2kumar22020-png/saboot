@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "saboot"
+version = "0.2.0"
+description = "Proof layer for AI coding agents: evidence bundles, secret scan, tamper-evident receipts. Local-first, offline."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["ai-agents", "claude-code", "codex", "mcp", "security", "evidence", "ci"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+
+[project.scripts]
+saboot = "saboot.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

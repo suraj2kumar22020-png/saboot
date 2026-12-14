@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+saboot-evidence.json
+saboot-report.md
+saboot-signing-key.hex
+*.hex

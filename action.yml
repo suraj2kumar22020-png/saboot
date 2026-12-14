@@ -1,0 +1,34 @@
+name: Saboot evidence
+description: >-
+  Run Saboot on the checked-out repo and write a PR-ready evidence report.
+  Proof, not promises, from your AI agent.
+author: Saboot contributors
+inputs:
+  run:
+    description: Proof command to run (e.g. "pytest -q"). Optional.
+    required: false
+    default: ""
+  fail-on:
+    description: "fail (default) or warn — when the job should go red."
+    required: false
+    default: "fail"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      env:
+        SABOOT_RUN: ${{ inputs.run }}
+        SABOOT_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        pip install --quiet "git+https://github.com/suraj2kumar22020-png/saboot.git"
+        if [ -n "$SABOOT_RUN" ]; then
+          saboot check . --run "$SABOOT_RUN" --fail-on "$SABOOT_FAIL_ON" | tee saboot-report.md
+        else
+          saboot check . --fail-on "$SABOOT_FAIL_ON" | tee saboot-report.md
+        fi
+    - if: always()
+      shell: bash
+      run: cat saboot-report.md >> "$GITHUB_STEP_SUMMARY" || true
