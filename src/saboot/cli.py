@@ -13,11 +13,13 @@ from .packages import check_imports
 from .scan import scan
 from .signing import generate_seed, public_key, sign, verify as ed_verify
 
+from .license_check import check_license
+
 
 def build_bundle(root: Path, commands: list[str],
                  sign_seed: bytes | None = None,
                  prev_receipt: str | None = None) -> dict:
-    findings = scan(root) + check_imports(root)
+    findings = scan(root) + check_imports(root) + check_license(root)
     results = [run_command(root, c) for c in commands]
     bundle = {
         "tool": "saboot",
