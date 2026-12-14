@@ -80,3 +80,35 @@ def test_warn_verdict_for_undeclared_import(tmp_path):
     (tmp_path / "app.py").write_text("import totally_real_package_xyz\n")
     bundle = build_bundle(tmp_path, [])
     assert bundle["risk"]["verdict"] == "WARN"
+
+def test_missing_license_warns(tmp_path):
+    (tmp_path / "app.py").write_text("print('hello')\n")
+
+    bundle = build_bundle(tmp_path, [])
+
+    assert bundle["risk"]["verdict"] == "WARN"
+    assert any(
+        finding["rule"] == "missing-license"
+        for finding in bundle["findings"]
+    )
+
+def test_existing_license_does_not_warn(tmp_path):
+    (tmp_path / "app.py").write_text("print('hello')\n")
+    (tmp_path / "LICENSE").write_text("MIT License\n")
+
+    bundle = build_bundle(tmp_path, [])
+
+    assert not any(
+        finding["rule"] == "missing-license"
+        for finding in bundle["findings"]
+    )
+def test_lowercase_license_does_not_warn(tmp_path):
+    (tmp_path / "app.py").write_text("print('hello')\n")
+    (tmp_path / "license").write_text("MIT License\n")
+
+    bundle = build_bundle(tmp_path, [])
+
+    assert not any(
+        finding["rule"] == "missing-license"
+        for finding in bundle["findings"]
+    )
